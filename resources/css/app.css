@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+
+    --color-primary: #8f348e;
+
+    --color-secondary: #df3c95;
+
+    --color-warning: #faac3f;
+
+    --color-danger: #e94025;
+
+    --color-background: #f8f8fa;
+
+    --color-surface: #ffffff;
+
+    --color-text: #27272a;
+
+    --color-muted: #71717a;
+}
+
+body {
+    background-color: var(--background);
+    color: var(--text);
+}
+
+
+.btn-primary {
+    background:
+        linear-gradient(
+            135deg,
+            #8f348e,
+            #df3c95
+        );
+
+    color: white;
+
+    padding: 0.7rem 1.15rem;
+
+    border-radius: 0.75rem;
+
+    font-weight: 600;
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease;
+}
+
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 10px 25px
+        rgba(143, 52, 142, .25);
+}
+
+
+.form-input-sop {
+    width: 100%;
+
+    border: 1px solid #e4e4e7;
+
+    border-radius: 0.75rem;
+
+    padding:
+        0.75rem
+        0.9rem;
+
+    background: white;
+
+    transition: .2s;
+}
+
+
+.form-input-sop:focus {
+    outline: none;
+
+    border-color: #8f348e;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(143, 52, 142, .12);
+}
+
+.btn-danger {
+    background: #e94025;
+    color: white;
+
+    padding: .7rem 1.1rem;
+
+    border-radius: .75rem;
+
+    font-weight: 600;
+
+    transition: .2s ease;
+}
+
+.btn-danger:hover {
+    opacity: .9;
+    transform: translateY(-1px);
+}
+
+
+.btn-secondary {
+    background: white;
+
+    color: #8f348e;
+
+    border: 1px solid #8f348e;
+
+    padding: .7rem 1.1rem;
+
+    border-radius: .75rem;
+
+    font-weight: 600;
+
+    transition: .2s ease;
+}
+
+.btn-secondary:hover {
+    background: #faf5ff;
+}

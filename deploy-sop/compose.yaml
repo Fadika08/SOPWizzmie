@@ -1,0 +1,39 @@
+name: sop-wizzmie
+
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: deploy-sop/Dockerfile
+      target: runtime
+    env_file:
+      - .env.production
+    volumes:
+      - sop_files:/var/www/html/storage/app
+    networks:
+      - default
+      - mysql
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ..
+      dockerfile: deploy-sop/Dockerfile
+      target: web
+    depends_on:
+      app:
+        condition: service_started
+        restart: true
+    ports:
+      - "127.0.0.1:${SOP_HTTP_PORT:-8081}:80"
+    volumes:
+      - sop_files:/var/www/html/storage/app:ro
+    restart: unless-stopped
+
+networks:
+  mysql:
+    external: true
+    name: ${SOP_MYSQL_NETWORK:-mysql-docker_default}
+
+volumes:
+  sop_files:
